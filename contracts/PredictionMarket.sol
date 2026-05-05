@@ -161,6 +161,47 @@ contract PredictionMarket {
     }
 
     // ─── AMM helpers ──────────────────────────────────────────────────────────
+    function sqrt(uint256 x) internal pure returns (uint256 y) {
+        if (x == 0) return 0;
+        uint256 z = (x + 1) / 2;
+        y = x;
+        while (z < y) {
+            y = z;
+            z = (x / z + z) / 2;
+        }
+    }
+
+    function _calculateBuyCost(uint256 Y, uint256 N, uint256 S) internal pure returns (uint256 C) {
+        uint256 YN = Y + N;
+        uint256 bSq;
+        uint256 minusB;
+        bool bIsNeg = S > YN;
+        if (bIsNeg) {
+            uint256 bAbs = S - YN;
+            bSq = bAbs * bAbs;
+            minusB = bAbs;
+        } else {
+            uint256 bAbs = YN - S;
+            bSq = bAbs * bAbs;
+        }
+        uint256 discriminant = bSq + 4 * S * N;
+        uint256 root = sqrt(discriminant);
+        if (bIsNeg) {
+            C = (minusB + root) / 2 + 1;
+        } else {
+            uint256 bAbs = YN - S;
+            require(root >= bAbs, "Math error");
+            C = (root - bAbs) / 2 + 1;
+        }
+    }
+
+    function _calculateSellPayout(uint256 Y, uint256 N, uint256 S) internal pure returns (uint256 C) {
+        uint256 sum = Y + N + S;
+        uint256 discriminant = sum * sum - 4 * S * N;
+        uint256 root = sqrt(discriminant);
+        require(sum >= root, "Math error");
+        C = (sum - root) / 2;
+    }
 
     /// @notice Price of Yes shares scaled by 1e18
     function getYesPrice() public view returns (uint256) {
@@ -181,19 +222,9 @@ contract PredictionMarket {
      */
     function calculateBuyCost(bool buyYes, uint256 shares) public view returns (uint256 cost, uint256 fee) {
         require(shares > 0, "Zero shares");
-        uint256 inReserve  = buyYes ? yesReserve : noReserve;
-        uint256 outReserve = buyYes ? noReserve  : yesReserve;
-        require(inReserve > shares, "Insufficient liquidity");
-
-        // CPMM: k = inReserve * outReserve
-        // After buying `shares` from inReserve:
-        //   newIn = inReserve - shares
-        //   newOut = k / newIn
-        //   cost = newOut - outReserve
-        uint256 k = inReserve * outReserve;
-        uint256 newIn = inReserve - shares;
-        uint256 newOut = k / newIn;
-        uint256 rawCost = newOut - outReserve;
+        uint256 Y = buyYes ? yesReserve : noReserve;
+        uint256 N = buyYes ? noReserve : yesReserve;
+        uint256 rawCost = _calculateBuyCost(Y, N, shares);
         fee = (rawCost * feePercent) / 10000;
         cost = rawCost + fee;
     }
@@ -203,17 +234,9 @@ contract PredictionMarket {
      */
     function calculateSellPayout(bool sellYes, uint256 shares) public view returns (uint256 payout, uint256 fee) {
         require(shares > 0, "Zero shares");
-        uint256 inReserve  = sellYes ? yesReserve : noReserve;
-        uint256 outReserve = sellYes ? noReserve  : yesReserve;
-
-        // Selling `shares` back into inReserve:
-        //   newIn = inReserve + shares
-        //   newOut = k / newIn
-        //   rawPayout = outReserve - newOut
-        uint256 k = inReserve * outReserve;
-        uint256 newIn = inReserve + shares;
-        uint256 newOut = k / newIn;
-        uint256 rawPayout = outReserve - newOut;
+        uint256 Y = sellYes ? yesReserve : noReserve;
+        uint256 N = sellYes ? noReserve : yesReserve;
+        uint256 rawPayout = _calculateSellPayout(Y, N, shares);
         fee = (rawPayout * feePercent) / 10000;
         payout = rawPayout - fee;
     }
@@ -231,33 +254,42 @@ contract PredictionMarket {
     {
         if (shares == 0) revert ZeroAmount();
         uint256 fee;
-        (cost, fee) = calculateBuyCost(buyYes, shares);
+        uint256 rawCost;
+        
+        uint256 Y = buyYes ? yesReserve : noReserve;
+        uint256 N = buyYes ? noReserve : yesReserve;
+        rawCost = _calculateBuyCost(Y, N, shares);
+        fee = (rawCost * feePercent) / 10000;
+        cost = rawCost + fee;
+
         if (cost > maxCost) revert SlippageExceeded();
         if (msg.value < cost) revert InsufficientBalance();
 
-        // Update reserves
+        uint256 dy = (Y * rawCost) / (N + rawCost);
+        
         if (buyYes) {
-            yesReserve -= shares;
-            noReserve  += (cost - fee);
+            yesReserve -= dy;
+            noReserve  += rawCost;
         } else {
-            noReserve  -= shares;
-            yesReserve += (cost - fee);
+            noReserve  -= dy;
+            yesReserve += rawCost;
         }
 
         feesAccumulated += fee;
         volumeTotal += cost;
 
-        // Mint outcome tokens to buyer
-        if (buyYes) yesToken.mint(msg.sender, shares);
-        else        noToken.mint(msg.sender, shares);
+        uint256 sharesToMint = rawCost + dy;
+        require(sharesToMint >= shares * 999 / 1000, "Math error");
+        
+        if (buyYes) yesToken.mint(msg.sender, sharesToMint);
+        else        noToken.mint(msg.sender, sharesToMint);
 
-        // Refund excess ETH
         if (msg.value > cost) {
             (bool ok,) = msg.sender.call{value: msg.value - cost}("");
             require(ok, "Refund failed");
         }
 
-        emit Trade(msg.sender, buyYes, true, shares, cost, fee, yesReserve, noReserve, volumeTotal);
+        emit Trade(msg.sender, buyYes, true, sharesToMint, cost, fee, yesReserve, noReserve, volumeTotal);
     }
 
     /**
@@ -274,20 +306,23 @@ contract PredictionMarket {
         OutcomeToken token = sellYes ? yesToken : noToken;
         if (token.balanceOf(msg.sender) < shares) revert InsufficientBalance();
 
-        uint256 fee;
-        (payout, fee) = calculateSellPayout(sellYes, shares);
+        uint256 Y = sellYes ? yesReserve : noReserve;
+        uint256 N = sellYes ? noReserve : yesReserve;
+        uint256 rawPayout = _calculateSellPayout(Y, N, shares);
+        uint256 fee = (rawPayout * feePercent) / 10000;
+        payout = rawPayout - fee;
+        
         if (payout < minPayout) revert SlippageExceeded();
 
-        // Burn tokens first (checks-effects-interactions)
         token.burn(msg.sender, shares);
 
-        // Update reserves
+        uint256 dy = shares - rawPayout;
         if (sellYes) {
-            yesReserve += shares;
-            noReserve  -= (payout + fee);
+            yesReserve += dy;
+            noReserve  -= rawPayout;
         } else {
-            noReserve  += shares;
-            yesReserve -= (payout + fee);
+            noReserve  += dy;
+            yesReserve -= rawPayout;
         }
 
         feesAccumulated += fee;

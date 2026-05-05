@@ -14,12 +14,12 @@ interface SidebarProps {
 
 export default function Sidebar({ selected, onSelect, onCreateClick, isConnected }: SidebarProps) {
   return (
-    <aside className="w-56 shrink-0 bg-gray-900 border-r border-gray-800 min-h-screen p-4 hidden md:block">
-      <div className="mb-6">
+    <aside className="w-64 border-r border-gray-200 bg-white p-4 hidden lg:block h-[calc(100vh-73px)] sticky top-[73px]">
+      <div className="space-y-1 mb-8">
         <button
           onClick={onCreateClick}
           disabled={!isConnected}
-          className="w-full py-2.5 px-4 bg-violet-600 hover:bg-violet-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold rounded-lg text-sm transition-all"
+          className="w-full py-3 rounded-xl bg-red-800 hover:bg-red-900 disabled:opacity-40 disabled:hover:bg-red-800 text-white text-sm font-bold transition-all shadow-sm"
         >
           + Create Market
         </button>
@@ -31,10 +31,10 @@ export default function Sidebar({ selected, onSelect, onCreateClick, isConnected
           <button
             key={cat}
             onClick={() => onSelect(cat)}
-            className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all ${
+            className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition-all ${
               selected === cat
-                ? 'bg-violet-600/20 text-violet-400 font-semibold'
-                : 'text-gray-400 hover:bg-gray-800 hover:text-white'
+                ? 'bg-red-50 text-red-800 font-semibold border border-red-200'
+                : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 border border-transparent'
             }`}
           >
             <span>{icons[cat]}</span>

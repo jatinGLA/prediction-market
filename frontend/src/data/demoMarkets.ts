@@ -6,7 +6,7 @@ const d = (days: number) => now + days * 86400
 export const DEMO_MARKETS: MarketData[] = [
   // ── Crypto ─────────────────────────────────────────────────────────────────
   {
-    address: '0x0001', id: 0,
+    address: '0x0000000000000000000000000000000000000001', id: 0,
     title: 'Will Bitcoin reach $100,000 by end of 2026?',
     description: 'BTC price to hit 6 figures this year',
     category: 'Crypto', yesPrice: 0.72, noPrice: 0.28,
@@ -15,7 +15,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(260),
   },
   {
-    address: '0x0002', id: 1,
+    address: '0x0000000000000000000000000000000000000002', id: 1,
     title: 'Will Ethereum reach $5,000 in 2026?',
     description: 'ETH price prediction for 2026',
     category: 'Crypto', yesPrice: 0.55, noPrice: 0.45,
@@ -24,7 +24,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 150, resolutionTime: d(240),
   },
   {
-    address: '0x0003', id: 2,
+    address: '0x0000000000000000000000000000000000000003', id: 2,
     title: 'Will Solana flip Ethereum by market cap in 2026?',
     description: 'SOL overtaking ETH in total market cap',
     category: 'Crypto', yesPrice: 0.22, noPrice: 0.78,
@@ -33,7 +33,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(300),
   },
   {
-    address: '0x0004', id: 3,
+    address: '0x0000000000000000000000000000000000000004', id: 3,
     title: 'Will a spot Ethereum ETF reach $10B AUM by 2026?',
     description: 'Institutional adoption of ETH ETFs',
     category: 'Crypto', yesPrice: 0.61, noPrice: 0.39,
@@ -42,7 +42,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 150, resolutionTime: d(200),
   },
   {
-    address: '0x0005', id: 4,
+    address: '0x0000000000000000000000000000000000000005', id: 4,
     title: 'Will Dogecoin reach $1 in 2026?',
     description: 'DOGE price milestone prediction',
     category: 'Crypto', yesPrice: 0.18, noPrice: 0.82,
@@ -53,7 +53,7 @@ export const DEMO_MARKETS: MarketData[] = [
 
   // ── Technology ─────────────────────────────────────────────────────────────
   {
-    address: '0x0006', id: 5,
+    address: '0x0000000000000000000000000000000000000006', id: 5,
     title: 'Will GPT-5 be released before July 2026?',
     description: "OpenAI's next major model launch timeline",
     category: 'Technology', yesPrice: 0.68, noPrice: 0.32,
@@ -62,7 +62,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(90),
   },
   {
-    address: '0x0007', id: 6,
+    address: '0x0000000000000000000000000000000000000007', id: 6,
     title: 'Will AI pass the AGI benchmark by 2026?',
     description: 'Artificial General Intelligence milestone',
     category: 'Technology', yesPrice: 0.45, noPrice: 0.55,
@@ -71,7 +71,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(280),
   },
   {
-    address: '0x0008', id: 7,
+    address: '0x0000000000000000000000000000000000000008', id: 7,
     title: 'Will Apple release an AR headset in 2026?',
     description: 'Apple Vision Pro successor or new AR device',
     category: 'Technology', yesPrice: 0.52, noPrice: 0.48,
@@ -80,7 +80,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 150, resolutionTime: d(250),
   },
   {
-    address: '0x0009', id: 8,
+    address: '0x0000000000000000000000000000000000000009', id: 8,
     title: 'Will Tesla Full Self-Driving reach Level 4 by 2026?',
     description: 'FSD autonomy level certification',
     category: 'Technology', yesPrice: 0.35, noPrice: 0.65,
@@ -89,7 +89,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(300),
   },
   {
-    address: '0x000a', id: 9,
+    address: '0x000000000000000000000000000000000000000a', id: 9,
     title: 'Will quantum computing reach 10,000 qubits by 2026?',
     description: 'Quantum computing hardware milestone',
     category: 'Technology', yesPrice: 0.42, noPrice: 0.58,
@@ -98,7 +98,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 150, resolutionTime: d(300),
   },
   {
-    address: '0x000b', id: 10,
+    address: '0x000000000000000000000000000000000000000b', id: 10,
     title: 'Will ChatGPT reach 1 billion users by end of 2026?',
     description: 'OpenAI ChatGPT user milestone',
     category: 'Technology', yesPrice: 0.82, noPrice: 0.18,
@@ -109,7 +109,7 @@ export const DEMO_MARKETS: MarketData[] = [
 
   // ── Sports ─────────────────────────────────────────────────────────────────
   {
-    address: '0x000c', id: 11,
+    address: '0x000000000000000000000000000000000000000c', id: 11,
     title: 'Will Manchester City win the Premier League 2025/26?',
     description: 'EPL title prediction for current season',
     category: 'Sports', yesPrice: 0.48, noPrice: 0.52,
@@ -118,7 +118,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(60),
   },
   {
-    address: '0x000d', id: 12,
+    address: '0x000000000000000000000000000000000000000d', id: 12,
     title: 'Will Real Madrid win the UEFA Champions League 2026?',
     description: 'UCL winner prediction',
     category: 'Sports', yesPrice: 0.38, noPrice: 0.62,
@@ -127,7 +127,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(45),
   },
   {
-    address: '0x000e', id: 13,
+    address: '0x000000000000000000000000000000000000000e', id: 13,
     title: 'Will the USA win the 2026 FIFA World Cup?',
     description: 'USA hosting and winning the World Cup',
     category: 'Sports', yesPrice: 0.25, noPrice: 0.75,
@@ -136,7 +136,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(70),
   },
   {
-    address: '0x000f', id: 14,
+    address: '0x000000000000000000000000000000000000000f', id: 14,
     title: 'Will LeBron James retire before the 2026-27 NBA season?',
     description: 'LeBron retirement prediction',
     category: 'Sports', yesPrice: 0.31, noPrice: 0.69,
@@ -145,7 +145,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 150, resolutionTime: d(200),
   },
   {
-    address: '0x0010', id: 15,
+    address: '0x0000000000000000000000000000000000000010', id: 15,
     title: 'Will India win the 2026 ICC T20 World Cup?',
     description: 'Cricket T20 World Cup winner',
     category: 'Sports', yesPrice: 0.44, noPrice: 0.56,
@@ -156,7 +156,7 @@ export const DEMO_MARKETS: MarketData[] = [
 
   // ── Politics ───────────────────────────────────────────────────────────────
   {
-    address: '0x0011', id: 16,
+    address: '0x0000000000000000000000000000000000000011', id: 16,
     title: 'Will the US Federal Reserve cut rates 3+ times in 2026?',
     description: 'Fed monetary policy prediction',
     category: 'Politics', yesPrice: 0.58, noPrice: 0.42,
@@ -165,7 +165,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 150, resolutionTime: d(260),
   },
   {
-    address: '0x0012', id: 17,
+    address: '0x0000000000000000000000000000000000000012', id: 17,
     title: 'Will US inflation drop below 2% by end of 2026?',
     description: 'CPI inflation target prediction',
     category: 'Politics', yesPrice: 0.47, noPrice: 0.53,
@@ -174,7 +174,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 150, resolutionTime: d(260),
   },
   {
-    address: '0x0013', id: 18,
+    address: '0x0000000000000000000000000000000000000013', id: 18,
     title: 'Will the EU introduce a digital euro by 2026?',
     description: 'European Central Bank CBDC launch',
     category: 'Politics', yesPrice: 0.29, noPrice: 0.71,
@@ -183,7 +183,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(300),
   },
   {
-    address: '0x0014', id: 19,
+    address: '0x0000000000000000000000000000000000000014', id: 19,
     title: 'Will US unemployment drop below 3.5% in 2026?',
     description: 'US labor market prediction',
     category: 'Politics', yesPrice: 0.35, noPrice: 0.65,
@@ -194,7 +194,7 @@ export const DEMO_MARKETS: MarketData[] = [
 
   // ── Entertainment ──────────────────────────────────────────────────────────
   {
-    address: '0x0015', id: 20,
+    address: '0x0000000000000000000000000000000000000015', id: 20,
     title: 'Will Taylor Swift win Grammy Album of the Year 2026?',
     description: '2026 Grammy Awards prediction',
     category: 'Entertainment', yesPrice: 0.38, noPrice: 0.62,
@@ -203,7 +203,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(50),
   },
   {
-    address: '0x0016', id: 21,
+    address: '0x0000000000000000000000000000000000000016', id: 21,
     title: 'Will GTA VI gross $2 billion in its first week?',
     description: 'GTA VI launch sales prediction',
     category: 'Entertainment', yesPrice: 0.74, noPrice: 0.26,
@@ -212,7 +212,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(180),
   },
   {
-    address: '0x0017', id: 22,
+    address: '0x0000000000000000000000000000000000000017', id: 22,
     title: "Will Avengers: Secret Wars break the all-time box office record?",
     description: 'MCU box office prediction',
     category: 'Entertainment', yesPrice: 0.55, noPrice: 0.45,
@@ -221,7 +221,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(300),
   },
   {
-    address: '0x0018', id: 23,
+    address: '0x0000000000000000000000000000000000000018', id: 23,
     title: 'Will Netflix reach 400 million subscribers by 2026?',
     description: 'Netflix subscriber milestone',
     category: 'Entertainment', yesPrice: 0.62, noPrice: 0.38,
@@ -232,7 +232,7 @@ export const DEMO_MARKETS: MarketData[] = [
 
   // ── Science ────────────────────────────────────────────────────────────────
   {
-    address: '0x0019', id: 24,
+    address: '0x0000000000000000000000000000000000000019', id: 24,
     title: 'Will SpaceX land humans on Mars before 2030?',
     description: 'First crewed Mars mission timeline',
     category: 'Science', yesPrice: 0.18, noPrice: 0.82,
@@ -241,7 +241,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(300),
   },
   {
-    address: '0x001a', id: 25,
+    address: '0x000000000000000000000000000000000000001a', id: 25,
     title: 'Will a CRISPR-based cure for sickle cell disease get FDA approval in 2026?',
     description: 'Gene therapy regulatory approval',
     category: 'Science', yesPrice: 0.66, noPrice: 0.34,
@@ -250,7 +250,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 150, resolutionTime: d(200),
   },
   {
-    address: '0x001b', id: 26,
+    address: '0x000000000000000000000000000000000000001b', id: 26,
     title: 'Will nuclear fusion produce net energy commercially by 2027?',
     description: 'Commercial fusion energy milestone',
     category: 'Science', yesPrice: 0.24, noPrice: 0.76,
@@ -259,7 +259,7 @@ export const DEMO_MARKETS: MarketData[] = [
     yesTokenAddress: '', noTokenAddress: '', feePercent: 200, resolutionTime: d(300),
   },
   {
-    address: '0x001c', id: 27,
+    address: '0x000000000000000000000000000000000000001c', id: 27,
     title: "Will NASA's Artemis program land on the Moon in 2026?",
     description: 'Artemis crewed lunar landing',
     category: 'Science', yesPrice: 0.51, noPrice: 0.49,

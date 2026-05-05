@@ -4,7 +4,7 @@ import MarketFactoryABI from '../abis/MarketFactory.json'
 import PredictionMarketABI from '../abis/PredictionMarket.json'
 
 // ── Update this after running: npx hardhat run scripts/deploy.ts ──────────────
-export const FACTORY_ADDRESS = '0x67d269191c92Caf3cD7723F116c85e6E9bf55933'
+export const FACTORY_ADDRESS = '0x5FbDB2315678afecb367f032d93F642f64180aa3'
 
 export interface MarketData {
   address: string
@@ -36,13 +36,16 @@ export function useContracts() {
   const [error, setError] = useState('')
 
   const connect = useCallback(async () => {
-    if (!(window as any).ethereum) {
-      setError('MetaMask not found. Please install it.')
+    // Prioritize MetaMask (window.ethereum) because OKX Wallet blocks localhost connections
+    const providerObj = (window as any).ethereum || (window as any).okxwallet;
+    if (!providerObj) {
+      setError('No Web3 wallet found. Please install MetaMask.')
       return
     }
     try {
-      const prov = new ethers.BrowserProvider((window as any).ethereum)
+      const prov = new ethers.BrowserProvider(providerObj)
       await prov.send('eth_requestAccounts', [])
+      
       const sign = await prov.getSigner()
       const addr = await sign.getAddress()
       const net = await prov.getNetwork()
@@ -51,7 +54,11 @@ export function useContracts() {
       setAccount(addr)
       setChainId(Number(net.chainId))
     } catch (e: any) {
-      setError(e.message)
+      if (e.code === 4001 || e.code === 'ACTION_REJECTED' || (e.message && e.message.includes('rejected'))) {
+        setError('Connection rejected. Please open your wallet and accept the request. (Raw: ' + e.message + ')')
+      } else {
+        setError(e.message)
+      }
     }
   }, [])
 

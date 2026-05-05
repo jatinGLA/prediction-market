@@ -56,7 +56,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen bg-slate-50 text-gray-900">
       <Header account={account} chainId={chainId} onConnect={connect} />
 
       <div className="flex">
@@ -71,17 +71,27 @@ export default function App() {
 
           {/* Demo mode banner */}
           {!isConnected && (
-            <div className="flex items-center justify-between bg-violet-900/30 border border-violet-700/50 rounded-xl px-4 py-3 mb-6 text-sm">
-              <div className="flex items-center gap-2 text-violet-300">
+            <div className="flex items-center justify-between bg-red-50 border border-red-200 rounded-xl px-4 py-3 mb-6 text-sm">
+              <div className="flex items-center gap-2 text-red-800">
                 <span>👁️</span>
                 <span>Viewing demo data — connect MetaMask to trade with real contracts</span>
               </div>
               <button
                 onClick={connect}
-                className="px-3 py-1.5 bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold rounded-lg transition-all shrink-0"
+                className="px-3 py-1.5 bg-red-800 hover:bg-red-900 text-white text-xs font-semibold rounded-lg transition-all shrink-0"
               >
                 Connect
               </button>
+            </div>
+          )}
+
+          {/* Wrong Network banner */}
+          {isConnected && chainId !== 31337 && chainId !== 0 && (
+            <div className="flex items-center justify-between bg-red-100 border border-red-400 rounded-xl px-4 py-3 mb-6 text-sm shadow-sm">
+              <div className="flex items-center gap-2 text-red-900 font-bold">
+                <span className="text-xl">⚠️</span>
+                <span>Wrong Network! Your OKX Wallet is NOT connected to the local node. Please open your wallet, go to Networks &gt; Add Custom Network, and set RPC URL to http://127.0.0.1:8545 and Chain ID to 31337.</span>
+              </div>
             </div>
           )}
 
@@ -92,9 +102,9 @@ export default function App() {
               { label: 'Active Markets', value: stats.active },
               { label: 'Total Volume', value: `${stats.volume} ETH` },
             ].map(s => (
-              <div key={s.label} className="bg-gray-900 border border-gray-800 rounded-xl p-4">
+              <div key={s.label} className="bg-white border border-gray-200 shadow-sm rounded-xl p-4">
                 <div className="text-gray-500 text-xs">{s.label}</div>
-                <div className="text-white text-xl font-bold mt-1">{s.value}</div>
+                <div className="text-gray-900 text-xl font-bold mt-1">{s.value}</div>
               </div>
             ))}
           </div>
@@ -105,17 +115,17 @@ export default function App() {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search markets..."
-              className="flex-1 bg-gray-900 border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-violet-500 placeholder-gray-600"
+              className="flex-1 bg-white border border-gray-200 shadow-sm rounded-xl px-4 py-2.5 text-gray-900 text-sm focus:outline-none focus:border-red-800 placeholder-gray-400"
             />
             <div className="flex gap-2 flex-wrap">
               {SORT_OPTIONS.map(s => (
                 <button
                   key={s}
                   onClick={() => setSort(s)}
-                  className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
+                  className={`px-3 py-2 rounded-lg text-xs font-semibold shadow-sm transition-all ${
                     sort === s
-                      ? 'bg-violet-600 text-white'
-                      : 'bg-gray-900 border border-gray-800 text-gray-400 hover:border-violet-700 hover:text-violet-400'
+                      ? 'bg-red-800 text-white'
+                      : 'bg-white border border-gray-200 text-gray-600 hover:border-red-800 hover:text-red-800'
                   }`}
                 >
                   {s}
@@ -124,7 +134,7 @@ export default function App() {
               {isConnected && (
                 <button
                   onClick={() => fetchMarkets?.()}
-                  className="px-3 py-2 rounded-lg text-xs font-semibold bg-gray-900 border border-gray-800 text-gray-400 hover:border-violet-700 hover:text-violet-400 transition-all"
+                  className="px-3 py-2 rounded-lg text-xs font-semibold shadow-sm bg-white border border-gray-200 text-gray-600 hover:border-red-800 hover:text-red-800 transition-all"
                 >
                   ↻ Refresh
                 </button>
@@ -134,7 +144,7 @@ export default function App() {
 
           {/* Error */}
           {error && (
-            <div className="bg-red-900/30 border border-red-700 rounded-xl p-4 mb-6 text-red-400 text-sm">
+            <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 text-red-800 text-sm">
               {error}
             </div>
           )}
@@ -142,14 +152,14 @@ export default function App() {
           {/* Loading */}
           {loading && (
             <div className="flex items-center justify-center py-20">
-              <div className="w-8 h-8 border-2 border-violet-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-2 border-red-800 border-t-transparent rounded-full animate-spin" />
             </div>
           )}
 
           {/* Category heading */}
           {!loading && (
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-white font-semibold text-lg">
+              <h2 className="text-gray-900 font-semibold text-lg">
                 {category === 'All' ? 'All Markets' : category}
                 <span className="text-gray-500 text-sm font-normal ml-2">({filtered.length})</span>
               </h2>
@@ -174,9 +184,9 @@ export default function App() {
 
           {/* Empty filtered state */}
           {!loading && filtered.length === 0 && (
-            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-12 text-center">
+            <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-12 text-center">
               <div className="text-4xl mb-3">📭</div>
-              <p className="text-gray-400 text-sm">No markets match your filter.</p>
+              <p className="text-gray-500 text-sm">No markets match your filter.</p>
             </div>
           )}
         </main>

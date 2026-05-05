@@ -9,10 +9,10 @@ export default function Header({ account, chainId, onConnect }: HeaderProps) {
   const isLocal = chainId === 31337
 
   return (
-    <header className="bg-gray-900 border-b border-gray-800 px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+    <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-50">
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm">P</div>
-        <span className="text-white font-bold text-xl tracking-tight">PredictX</span>
+        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-red-700 to-red-950 flex items-center justify-center text-white font-bold text-sm">P</div>
+        <span className="text-gray-900 font-bold text-xl tracking-tight">PredictX</span>
         <span className="text-gray-500 text-sm hidden sm:block">Decentralized Prediction Markets</span>
       </div>
 
@@ -27,8 +27,8 @@ export default function Header({ account, chainId, onConnect }: HeaderProps) {
           onClick={onConnect}
           className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
             account
-              ? 'bg-gray-800 text-gray-300 border border-gray-700 hover:border-violet-500'
-              : 'bg-violet-600 text-white hover:bg-violet-500'
+              ? 'bg-gray-100 text-gray-700 border border-gray-300 hover:border-red-800'
+              : 'bg-red-800 text-white hover:bg-red-900'
           }`}
         >
           {account ? short : 'Connect Wallet'}
